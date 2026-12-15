@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --fg: #16181d;
+  --muted: #5d6270;
+  --line: #e6e5df;
+  --accent: #0f766e;
+  --accent-soft: #e3f1ef;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0d0f12;
+    --surface: #14171c;
+    --fg: #ecedf0;
+    --muted: #9aa0ad;
+    --line: #252a32;
+    --accent: #5eead4;
+    --accent-soft: #10302d;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Case study body (rendered from markdown) */
+.prose-case {
+  color: var(--fg);
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+.prose-case h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 3rem 0 1rem;
+}
+.prose-case h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+.prose-case p,
+.prose-case ul,
+.prose-case ol,
+.prose-case table,
+.prose-case blockquote,
+.prose-case pre {
+  margin: 0 0 1.25rem;
+}
+.prose-case ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-case ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-case li {
+  margin: 0.375rem 0;
+}
+.prose-case li::marker {
+  color: var(--muted);
+}
+.prose-case a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-case strong {
+  font-weight: 600;
+}
+.prose-case code {
+  font-family: var(--font-geist-mono);
+  font-size: 0.875em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-case pre {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose-case pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.prose-case blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+.prose-case img {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1.5rem auto;
+  max-height: 640px;
+  width: auto;
+}
+.prose-case table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose-case th,
+.prose-case td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-case th {
+  font-weight: 600;
+}
+.prose-case hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
 }
