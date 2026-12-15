@@ -21,7 +21,7 @@ export const site = {
 
 export const stats = [
   { value: "10+", label: "years building for the web" },
-  { value: "15", label: "products shipped and live" },
+  { value: "16", label: "products shipped and live" },
   { value: "100", label: "Lighthouse scores on desktop" },
   { value: "iOS · Android · npm", label: "beyond the browser" },
 ];
@@ -186,6 +186,15 @@ export const clientWork = [
     href: "https://ajkakaninco.netlify.app/",
     linkLabel: "Visit site",
     image: "/work/kakanin.png",
+  },
+  {
+    name: "VertexPoint Technology",
+    summary:
+      "The company site for a Philippines-based custom software and SaaS studio: service and about pages, a free-consultation funnel, original on-brand illustrations generated in Python, and a privacy-first cookie banner.",
+    stack: ["WordPress", "Astra", "Spectra", "Python (SVG)", "CSS"],
+    href: "https://vertexpoint.online/",
+    linkLabel: "Visit site",
+    image: "/work/vertexpoint.png",
   },
   {
     name: "Subic Bay Freeport Zone: e-Registration",
