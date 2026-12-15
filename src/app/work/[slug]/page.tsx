@@ -72,6 +72,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               Code
             </a>
           </dd>
+          {p.sleeps && (
+            <dd className="mt-1 text-xs text-muted">Free hosting: the first visit can take about a minute to wake.</dd>
+          )}
         </div>
       </dl>
 

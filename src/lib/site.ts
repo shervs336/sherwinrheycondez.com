@@ -10,7 +10,7 @@ export const site = {
   email: "sherwin@sherwinrheycondez.com",
   headline: "I design, build and ship production web apps, end to end.",
   intro:
-    "Senior full stack developer with 10+ years of shipping software for businesses: from Laravel and PHP systems that run government registrations to Next.js apps with realtime sync, payments, public APIs and AI. I own the whole path: data model, API, interface, tests, deployment and the write-up.",
+    "Senior full stack developer with 10+ years of shipping software for businesses: from Laravel and PHP systems that run government registrations to Next.js apps, Go and Python services, realtime sync, payments, public APIs and AI. I own the whole path: data model, API, interface, tests, deployment and the write-up.",
   socials: [
     { label: "GitHub", href: "https://github.com/shervs336" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sherwinrheycondez/" },
@@ -21,7 +21,7 @@ export const site = {
 
 export const stats = [
   { value: "10+", label: "years building for the web" },
-  { value: "16", label: "products shipped and live" },
+  { value: "18", label: "products shipped and live" },
   { value: "100", label: "Lighthouse scores on desktop" },
   { value: "iOS · Android · npm", label: "beyond the browser" },
 ];
@@ -36,6 +36,8 @@ export type Project = {
   live: string;
   code: string;
   featured?: boolean;
+  /** Hosted on a free tier that sleeps when idle; the first visit takes about a minute. */
+  sleeps?: boolean;
 };
 
 export const projects: Project[] = [
@@ -108,6 +110,8 @@ export const projects: Project[] = [
     stack: ["Go", "Postgres", "pgx", "Prometheus", "Docker"],
     live: "https://ferrypost.onrender.com",
     code: "https://github.com/shervs336/ferrypost",
+    featured: true,
+    sleeps: true,
   },
   {
     slug: "tilltag",
@@ -119,6 +123,8 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "scikit-learn", "pytest", "Docker"],
     live: "https://tilltag.onrender.com",
     code: "https://github.com/shervs336/tilltag",
+    featured: true,
+    sleeps: true,
   },
   {
     slug: "tillread",
