@@ -47,7 +47,7 @@ Every product that sends webhooks rebuilds the same machinery: retries that don'
 | At-least-once, with a stable `webhook-id` | Exactly-once delivery over HTTP isn't possible. Saying so, and giving receivers a stable id to deduplicate on, is honest and simple. |
 | Async commit for worker writes only | Ingest keeps synchronous commits: an accepted event must survive a crash. A lost *outcome* only means a resend, which at-least-once already allows. |
 | One binary, three modes | `serve` runs API and workers together for a single free instance; `api` and `worker` split them when scaling. |
-| Render's free web service | Docker deploys with no card. It sleeps after 15 minutes idle, so a Supabase `pg_cron` job pings `/healthz` to keep deliveries flowing. |
+| Render's free web service | Docker deploys with no card. It sleeps after 15 minutes idle; retries waiting in Postgres pause and resume when it wakes, so the demo loses nothing by sleeping. |
 
 ## The load test at work
 

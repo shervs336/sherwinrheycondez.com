@@ -117,7 +117,7 @@ export const projects: Project[] = [
       "An API that reads raw bank descriptors and returns the merchant, category, refunds and recurring charges, says why, and abstains instead of guessing.",
     proof: ["99.3% precision on businesses never seen", "98.1% on hand-labelled lines", "~7,600 rows/s on one core"],
     stack: ["Python", "FastAPI", "scikit-learn", "pytest", "Docker"],
-    live: "https://shervs336-tilltag.hf.space",
+    live: "https://tilltag.onrender.com",
     code: "https://github.com/shervs336/tilltag",
   },
   {

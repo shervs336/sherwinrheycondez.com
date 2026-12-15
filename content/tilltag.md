@@ -2,8 +2,8 @@
 
 **Role:** Design and development (solo)
 **Type:** Transaction enrichment API with a published evaluation
-**Stack:** Python 3.13, FastAPI, Pydantic 2, scikit-learn, RapidFuzz, Jinja2, uv, pytest + Hypothesis, mypy, Docker, Hugging Face Spaces
-**Links:** [Live](https://shervs336-tilltag.hf.space) · [Evaluation](https://shervs336-tilltag.hf.space/evals) · [API reference](https://shervs336-tilltag.hf.space/docs) · [Code](https://github.com/shervs336/tilltag)
+**Stack:** Python 3.13, FastAPI, Pydantic 2, scikit-learn, RapidFuzz, Jinja2, uv, pytest + Hypothesis, mypy, Docker, Render
+**Links:** [Live](https://tilltag.onrender.com) · [Evaluation](https://tilltag.onrender.com/evals) · [API reference](https://tilltag.onrender.com/docs) · [Code](https://github.com/shervs336/tilltag)
 
 ![Tilltag](thumbnail@2x.png)
 
@@ -43,7 +43,7 @@ Bank statements say `PURCHASE AUTHORIZED ON 03/14 SQ *FOXGLOVE BISTRO Oakland CA
 | Abstain below 50% | The threshold sweep shows 50% keeps 92.8% of answers on unseen businesses at 99.3% precision, while most guesses about unknown brands become "uncategorized". A blank costs a user one click; a wrong category costs their trust. |
 | Generated training data, held-out tests | There's no public labelled corpus of bank descriptors. The generator writes real US, UK and German statement formats, and holds out merchants, business names, business types and rule templates, so the test sets measure what they claim to. |
 | Jobs in memory | One process, short-lived results. A restart costs a re-upload, not data, and there's no database to run. |
-| Hugging Face Spaces (Docker) | Free, no card, 2 vCPUs and 16 GB, and it builds from a Dockerfile. The image trains and evaluates the model during the build, so the live `/evals` page is the report of the model it serves. |
+| Render's free Docker service | Free with no card, and it builds from the Dockerfile. The image trains and evaluates the model during the build, so the live `/evals` page is the report of the model it serves. It sleeps when idle, so the first visit takes about a minute. (Hugging Face Spaces was the first choice, but Docker Spaces now need a paid plan.) |
 
 ## The evaluation at work
 
