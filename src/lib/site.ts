@@ -199,7 +199,7 @@ export const clientWork = [
 export const capabilities = [
   {
     title: "Backend & APIs",
-    items: ["Laravel / PHP", "Node.js, Hono", "REST, OpenAPI, webhooks", "Auth, rate limiting, queues & jobs"],
+    items: ["Laravel / PHP", "Node.js, Hono", "Python, Go", "REST, OpenAPI, webhooks", "Auth, rate limiting, queues & jobs"],
   },
   {
     title: "Frontend",
