@@ -21,7 +21,7 @@ export const site = {
 
 export const stats = [
   { value: "10+", label: "years building for the web" },
-  { value: "14", label: "products shipped and live" },
+  { value: "15", label: "products shipped and live" },
   { value: "100", label: "Lighthouse scores on desktop" },
   { value: "iOS · Android · npm", label: "beyond the browser" },
 ];
@@ -178,6 +178,15 @@ export const projects: Project[] = [
 ];
 
 export const clientWork = [
+  {
+    name: "A&J Kakanin Co.",
+    summary:
+      "The website for a Filipino rice-cake catering business: grazing-table packages matched to guest count, a bilao and tub menu with an order cart, and an order builder that writes the customer's message for Messenger or text.",
+    stack: ["HTML", "CSS", "JavaScript", "Netlify", "GoatCounter"],
+    href: "https://ajkakaninco.netlify.app/",
+    linkLabel: "Visit site",
+    image: "/work/kakanin.png",
+  },
   {
     name: "Subic Bay Freeport Zone: e-Registration",
     summary:

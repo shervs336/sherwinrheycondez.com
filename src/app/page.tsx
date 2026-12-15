@@ -169,27 +169,40 @@ export default function Home() {
       <section aria-labelledby="experience" className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <SectionHeading id="experience" eyebrow="Client work" title={`${site.years} years of shipping for real businesses.`}>
-            Before the projects above, a decade of Laravel and PHP systems for clients: custom web apps, backend
-            systems, API and payment-gateway integrations, maintenance, and server and cloud deployments.
+            A decade of client work alongside the projects above: Laravel and PHP systems, API and payment-gateway
+            integrations, maintenance, server and cloud deployments, and websites that bring small businesses orders.
           </SectionHeading>
           <div className="grid gap-6 md:grid-cols-2">
-            {clientWork.map((c) => (
-              <article key={c.name} className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-6">
-                <h3 className="text-lg font-semibold tracking-tight">{c.name}</h3>
-                <p className="text-muted">{c.summary}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
-                  <Tags items={c.stack} />
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="group inline-flex items-center gap-1 text-sm font-medium text-accent"
-                  >
-                    {c.linkLabel} <Arrow />
-                  </a>
-                </div>
-              </article>
-            ))}
+            {clientWork.map((c) => {
+              const image = "image" in c ? c.image : undefined;
+              return (
+                <article
+                  key={c.name}
+                  className={`flex overflow-hidden rounded-2xl border border-line bg-bg ${image ? "flex-col md:col-span-2 md:flex-row" : "flex-col"}`}
+                >
+                  {image && (
+                    <div className="relative aspect-[40/21] shrink-0 border-b border-line md:w-[55%] md:border-b-0 md:border-r">
+                      <Image src={image} alt={`${c.name} website`} fill sizes="(min-width: 768px) 620px, 100vw" className="object-cover object-left-top" />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col gap-4 p-6">
+                    <h3 className="text-lg font-semibold tracking-tight">{c.name}</h3>
+                    <p className="text-muted">{c.summary}</p>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
+                      <Tags items={c.stack} />
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="group inline-flex items-center gap-1 text-sm font-medium text-accent"
+                      >
+                        {c.linkLabel} <Arrow />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
