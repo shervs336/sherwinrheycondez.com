@@ -99,6 +99,28 @@ export const projects: Project[] = [
     code: "https://github.com/shervs336/groundnote",
   },
   {
+    slug: "ferrypost",
+    name: "Ferrypost",
+    kind: "Go · Backend",
+    summary:
+      "A webhook delivery service in Go: signed events, retries with backoff, a circuit breaker per endpoint and a replayable dead-letter queue, with Postgres as the only infrastructure.",
+    proof: ["613 deliveries/s on 2 CPUs, 5 ms median", "0 lost or duplicated in 44,000 events", "12 integration tests under the race detector"],
+    stack: ["Go", "Postgres", "pgx", "Prometheus", "Docker"],
+    live: "https://ferrypost.onrender.com",
+    code: "https://github.com/shervs336/ferrypost",
+  },
+  {
+    slug: "tilltag",
+    name: "Tilltag",
+    kind: "Python · ML API",
+    summary:
+      "An API that reads raw bank descriptors and returns the merchant, category, refunds and recurring charges, says why, and abstains instead of guessing.",
+    proof: ["99.3% precision on businesses never seen", "98.1% on hand-labelled lines", "~7,600 rows/s on one core"],
+    stack: ["Python", "FastAPI", "scikit-learn", "pytest", "Docker"],
+    live: "https://shervs336-tilltag.hf.space",
+    code: "https://github.com/shervs336/tilltag",
+  },
+  {
     slug: "tillread",
     name: "Tillread",
     kind: "Open source · npm",

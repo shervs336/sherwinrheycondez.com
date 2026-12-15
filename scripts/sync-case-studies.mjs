@@ -17,6 +17,8 @@ const projects = {
   "tillread-api": "10-public-api",
   groundnote: "11-rag-assistant",
   sumfield: "12-multiplayer-game",
+  ferrypost: "13-webhook-delivery",
+  tilltag: "14-transaction-enrichment",
 };
 
 for (const [slug, folder] of Object.entries(projects)) {
