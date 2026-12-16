@@ -3,7 +3,7 @@
 export const site = {
   name: "Sherwin Rhey Condez",
   role: "Senior Full Stack Developer",
-  url: "https://sherwinrheycondez.com",
+  url: "https://www.sherwinrheycondez.com",
   location: "Philippines · works remotely worldwide",
   years: "10+",
   // Leave empty to hide the email button; contact then goes through LinkedIn and Upwork.

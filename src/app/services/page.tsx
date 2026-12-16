@@ -127,10 +127,7 @@ const serviceSchema = {
           provider: {
             "@id": `${site.url}/#person`,
           },
-          areaServed: {
-            "@type": "Place",
-            name: "Worldwide",
-          },
+          areaServed: "Worldwide",
           url: pageUrl,
         },
       })),
@@ -271,11 +268,11 @@ export default function ServicesPage() {
             Have a project in mind?
           </p>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Let's discuss what you need to build.
+            Let&apos;s discuss what you need to build.
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed text-muted">
             Share your goals, current challenges, or existing application.
-            I'll help you identify a practical way forward.
+            I&apos;ll help you identify a practical way forward.
           </p>
           <Link
             href="/#contact"
