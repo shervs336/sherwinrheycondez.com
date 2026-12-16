@@ -14,7 +14,7 @@ export const site = {
   socials: [
     { label: "GitHub", href: "https://github.com/shervs336" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sherwinrheycondez/" },
-    { label: "Upwork", href: "https://www.upwork.com/freelancers/sherwinrheycondez" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~0194d23b04e1345379" },
     { label: "X", href: "https://twitter.com/SherwinRhey" },
   ],
 } as const;
