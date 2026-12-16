@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import { projects } from "@/lib/site";
+import { projects, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -41,11 +41,45 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const index = projects.findIndex((x) => x.slug === slug);
   if (index === -1) notFound();
   const p = projects[index];
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${site.url}/work/${p.slug}#creativework`,
+    name: p.name,
+    description: p.summary,
+    url: `${site.url}/work/${p.slug}`,
+    image: `${site.url}/work/${p.slug}.png`,
+    genre: p.kind,
+    keywords: [...p.stack, p.kind],
+    creator: {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+    },
+    author: {
+      "@id": `${site.url}/#person`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${site.url}/work/${p.slug}`,
+    },
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+    },
+    inLanguage: "en",
+  };
   const next = projects[(index + 1) % projects.length];
   const html = await loadCaseStudy(slug);
 
   return (
     <article className="mx-auto max-w-3xl px-6 pb-24 pt-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link href="/#work" className="text-sm text-muted transition-colors hover:text-fg">
         ← All work
       </Link>
