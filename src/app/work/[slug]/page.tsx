@@ -69,6 +69,31 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
     },
     inLanguage: "en",
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${site.url}/work/${p.slug}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: site.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "All Work",
+        item: `${site.url}/#work`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: p.name,
+        item: `${site.url}/work/${p.slug}`,
+      },
+    ],
+  };
   const next = projects[(index + 1) % projects.length];
   const html = await loadCaseStudy(slug);
 
@@ -78,6 +103,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(projectSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
         }}
       />
       <Link href="/#work" className="text-sm text-muted transition-colors hover:text-fg">
