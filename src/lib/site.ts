@@ -216,6 +216,14 @@ export const clientWork = [
     image: "/work/kakanin.png",
   },
   {
+    name: "A&J Kakanin Co.: order system",
+    summary:
+      "The staff app behind the website, used to run the holiday rush: orders grouped by day with sales, collected and to-collect totals, live updates on every phone, prep lists and delivery runs. Access is enforced in Firestore security rules: Google sign-in, an admin-managed email allowlist, and admin and staff roles.",
+    stack: ["JavaScript", "Firebase Auth", "Firestore", "Security rules", "PWA"],
+    note: "Private staff app · customer details blurred",
+    image: "/work/kakanin-orders.png",
+  },
+  {
     name: "VertexPoint Technology",
     summary:
       "The company site for a Philippines-based custom software and SaaS studio: service and about pages, a free-consultation funnel, original on-brand illustrations generated in Python, and a privacy-first cookie banner.",

@@ -182,7 +182,7 @@ export default function Home() {
                 >
                   {image && (
                     <div className="relative aspect-[40/21] shrink-0 border-b border-line md:w-[55%] md:border-b-0 md:border-r">
-                      <Image src={image} alt={`${c.name} website`} fill sizes="(min-width: 768px) 620px, 100vw" className="object-cover object-left-top" />
+                      <Image src={image} alt={"href" in c ? `${c.name} website` : `${c.name} screenshot`} fill sizes="(min-width: 768px) 620px, 100vw" className="object-cover object-left-top" />
                     </div>
                   )}
                   <div className="flex flex-1 flex-col gap-4 p-6">
@@ -190,14 +190,18 @@ export default function Home() {
                     <p className="text-muted">{c.summary}</p>
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
                       <Tags items={c.stack} />
-                      <a
-                        href={c.href}
-                        target="_blank"
-                        rel="noopener"
-                        className="group inline-flex items-center gap-1 text-sm font-medium text-accent"
-                      >
-                        {c.linkLabel} <Arrow />
-                      </a>
+                      {"href" in c ? (
+                        <a
+                          href={c.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="group inline-flex items-center gap-1 text-sm font-medium text-accent"
+                        >
+                          {c.linkLabel} <Arrow />
+                        </a>
+                      ) : (
+                        <span className="text-sm text-muted">{c.note}</span>
+                      )}
                     </div>
                   </div>
                 </article>
