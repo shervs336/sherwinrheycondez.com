@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { capabilities, clientWork, principles, projects, site, stats, type Project } from "@/lib/site";
+import { capabilities, clientWork, principles, projects, site, stats, workHistory, type Project } from "@/lib/site";
 
 function Arrow() {
   return (
@@ -116,7 +116,8 @@ export default function Home() {
           </span>
           Available for senior and lead roles, and select contracts
         </p>
-        <h1 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+        <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-accent">{site.specialty}</p>
+        <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
           {site.role}.{" "}
           <span className="text-muted">{site.headline}</span>
         </h1>
@@ -208,6 +209,21 @@ export default function Home() {
               );
             })}
           </div>
+
+          <h3 className="mb-6 mt-20 text-lg font-semibold tracking-tight">Work history</h3>
+          <ol className="border-b border-line">
+            {workHistory.map((w) => (
+              <li key={w.company} className="flex flex-col gap-1 border-t border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div>
+                  <p className="font-semibold tracking-tight">{w.company}</p>
+                  <p className="text-sm text-muted">
+                    {w.role} · {w.type}
+                  </p>
+                </div>
+                <p className="shrink-0 font-mono text-xs text-muted">{w.period}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

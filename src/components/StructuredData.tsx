@@ -9,7 +9,7 @@ const personSchema = {
   url: siteUrl,
   jobTitle: "Senior Full Stack Developer",
   description:
-    "Senior Full Stack Developer specializing in Laravel, PHP, Next.js, custom web applications, API integrations, and AI-powered solutions.",
+    "Senior Full Stack Developer specializing in PHP and Laravel, with experience in custom web applications, API integrations, and AI-powered solutions.",
   email: "mailto:sherwinrheycondez@gmail.com",
   knowsAbout: [
     "PHP",

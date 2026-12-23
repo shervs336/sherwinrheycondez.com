@@ -8,9 +8,10 @@ export const site = {
   years: "10+",
   // Leave empty to hide the email button; contact then goes through LinkedIn and Upwork.
   email: "sherwin@sherwinrheycondez.com",
+  specialty: "PHP & Laravel Specialist",
   headline: "I design, build and ship production web apps, end to end.",
   intro:
-    "Senior full stack developer with 10+ years of shipping software for businesses: from Laravel and PHP systems that run government registrations to Next.js apps, Go and Python services, realtime sync, payments, public APIs and AI. I own the whole path: data model, API, interface, tests, deployment and the write-up.",
+    "10+ years building web applications for businesses, from government registration systems to enterprise eLearning, with PHP and Laravel as my specialty. In my own projects I also build with Next.js, Go and Python.",
   socials: [
     { label: "GitHub", href: "https://github.com/shervs336" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sherwinrheycondez/" },
@@ -248,6 +249,18 @@ export const clientWork = [
     href: "https://web.archive.org/web/20220929184754/https://hello-demo.com/",
     linkLabel: "Archived site",
   },
+];
+
+// Newest end date first. Overlapping periods are real; keep the dates as they are.
+export const workHistory = [
+  { company: "Rockwell Information Services", role: "Web App Developer", type: "Independent contractor", period: "Sep 2024 – Oct 2026" },
+  { company: "Aspedia Australia", role: "PHP Developer", type: "Part-time", period: "Oct 2024 – Nov 2025" },
+  { company: "FishVision Mobile and Web Solutions", role: "Senior Laravel/PHP Developer", type: "Contract", period: "Mar 2024 – Jul 2024" },
+  { company: "VidVersity", role: "Full Stack Developer", type: "Part-time", period: "Mar 2023 – Jun 2024" },
+  { company: "DEEPCI.com", role: "Software Engineer", type: "Full-time", period: "Aug 2023 – Mar 2024" },
+  { company: "SeaLogs", role: "Full-stack Developer", type: "Full-time, then part-time", period: "Jan 2022 – Oct 2023" },
+  { company: "Hello Demo LLC", role: "Lead Full Stack Developer", type: "Independent contractor", period: "Jun 2019 – Dec 2022" },
+  { company: "Polar Web Design", role: "WordPress Developer", type: "Freelance, part-time", period: "Jun 2019 – Feb 2021" },
 ];
 
 export const capabilities = [
